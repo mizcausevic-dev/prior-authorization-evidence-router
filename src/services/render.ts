@@ -29,27 +29,28 @@ const KG_COMPAT_CSS = `main{position:relative;z-index:2}.shell{max-width:var(--m
 
 const KG_THEME_JS = `(function(){var key='kg-theme';var saved=null;try{saved=localStorage.getItem(key)}catch(e){}var t=saved||'dark';document.documentElement.setAttribute('data-theme',t);document.addEventListener('DOMContentLoaded',function(){var btn=document.getElementById('themeBtn');if(btn){btn.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme');var n=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem(key,n)}catch(e){}})}var m=document.getElementById('menuBtn');if(m){m.addEventListener('click',function(){var nl=document.querySelector('.nav-links');if(nl){nl.classList.toggle('open')}})}if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}})})();`;
 
-function layout(title: string, body: string) {
+function layout(title: string, body: string, file = "", description = "TypeScript control plane for prior-authorization intake, evidence routing, payer-rule pressure, and approval-safe escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite.") {
+  const url = `https://priorauth.kineticgain.com/${file}`;
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${title}</title>
-  <meta name="description" content="TypeScript control plane for prior-authorization intake, evidence routing, payer-rule pressure, and approval-safe escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite." />
+  <meta name="description" content="${description}" />
   <meta name="theme-color" content="#0D0F12" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
-  <link rel="canonical" href="https://priorauth.kineticgain.com/" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <link rel="canonical" href="${url}" />
   <link rel="icon" type="image/svg+xml" href="${KG_FAVICON_DATA_URI}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kinetic Gain" />
   <meta property="og:title" content="${title}" />
-  <meta property="og:url" content="https://priorauth.kineticgain.com/" />
-  <meta property="og:description" content="TypeScript control plane for prior-authorization intake, evidence routing, payer-rule pressure, and approval-safe escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite." />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:description" content="${description}" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="${title}" />
-  <meta name="twitter:description" content="TypeScript control plane for prior-authorization intake, evidence routing, payer-rule pressure, and approval-safe escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite." />
+  <meta name="twitter:description" content="${description}" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://priorauth.kineticgain.com/#service","name":"Kinetic Gain: TypeScript control plane for prior-authorization intake, evidence routing, payer-rule pressure, and approval-safe escalation across healthcare workflows","url":"https://priorauth.kineticgain.com/","areaServed":"United States","description":"TypeScript control plane for prior-authorization intake, evidence routing, payer-rule pressure, and approval-safe escalation across healthcare workflows. Operator surface in the Kinetic Gain Suite."},{"@type":"WebSite","@id":"https://priorauth.kineticgain.com/#website","url":"https://priorauth.kineticgain.com/","name":"TypeScript control plane for prior-authorization intake, evidence routing, payer-rule pressure, and approval-safe escalation across healthcare workflows","publisher":{"@type":"Organization","name":"Kinetic Gain LLC"}}]}</script>
   <style>${KG_STYLE01_CSS}${KG_COMPAT_CSS}</style>
 </head>
@@ -205,7 +206,7 @@ export function renderOverview() {
       <div class="depth-grid">
         <div class="depth-card"><h4>For non-technical leaders</h4><p>Shows which approvals are exposed, what reimbursement or patient-access risk is building, and who owns the next move.</p></div>
         <div class="depth-card"><h4>For technical and ops teams</h4><p>Frames the data contract: intake cases, evidence lane, payer rules, approval posture, owners, SLA pressure, and verification gates.</p></div>
-        <div class="depth-card"><h4>For GTM and product teams</h4><p>Makes the commercial story concrete: reduced denial exposure, faster packet repair, and safer embedded approval workflows without live PHI.</p></div>
+        <div class="depth-card"><h4>For product and commercial teams</h4><p>Shows which packets carry denial exposure and what is holding each one. Demo data only, no live PHI.</p></div>
       </div>
       <div class="workflow">
         <div class="step" data-step="1"><h4>Model the approval lane</h4><p>Capture case context, payer, service line, owner, urgency, and the approval audience before work spreads into spreadsheets.</p></div>
@@ -214,12 +215,12 @@ export function renderOverview() {
       </div>
     </div>
     <div class="card section">
-      <div class="eyebrow">What these repos have in common</div>
+      <div class="eyebrow">What each view shows</div>
       <h3>Risk, owner, proof, next action.</h3>
       <div class="card-grid">
-        <div class="depth-card"><h4>Risk is visible</h4><p>Every surface names the operating exposure instead of hiding behind a generic dashboard or AI label.</p></div>
+        <div class="depth-card"><h4>Risk is visible</h4><p>Each view names the operating exposure instead of hiding behind a generic dashboard or AI label.</p></div>
         <div class="depth-card"><h4>Ownership is explicit</h4><p>Each route points to the accountable lane, role, committee, or operator group responsible for closing the gap.</p></div>
-        <div class="depth-card"><h4>Proof is packaged</h4><p>Representative, synthetic data turns the product promise into a reviewable evidence packet without exposing sensitive systems.</p></div>
+        <div class="depth-card"><h4>Proof is packaged</h4><p>Synthetic demo data shows what a reviewable evidence packet looks like without exposing sensitive systems.</p></div>
         <div class="depth-card"><h4>Action is board-readable</h4><p>The final output is a decision narrative: what changed, why it matters, what to do next, and what remains unresolved.</p></div>
       </div>
     </div>
@@ -260,7 +261,7 @@ export function renderOverview() {
           )
           .join("")}
       </div>
-      <div class="footer-note">The buyer value is not prior-auth automation in the abstract. It is knowing which evidence requirement is missing, who owns it, and where denial exposure is building.</div>
+      <div class="footer-note">The point is not prior-auth automation in the abstract. It is knowing which evidence requirement is missing, who owns it, and where denial exposure is building.</div>
     </div>`
   );
 }
@@ -285,7 +286,9 @@ export function renderEvidenceLane() {
             .join("")}
         </tbody>
       </table>
-    </div>`
+    </div>`,
+    "evidence-lane.html",
+    "Demo evidence queue: prior-authorization cases with packet, owner, days left, risk level and the next action for each."
   );
 }
 
@@ -322,7 +325,9 @@ export function renderPayerRules() {
             .join("")}
         </div>
       </div>
-    </div>`
+    </div>`,
+    "payer-rules.html",
+    "Demo payer-rule map: which evidence each payer requirement needs, who owns it and what is blocking it."
   );
 }
 
@@ -338,10 +343,12 @@ export function renderApprovalPosture() {
     <div class="card-grid" style="margin-top: 22px;">
       ${approvalPosture()
         .map(
-          (packet) => `<div class="card section"><div class="eyebrow">${packet.packetId}</div><h3>${packet.payer}</h3><div class="stat-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0;"><div class="stat"><label>Completeness</label><strong style="font-size: 30px;">${packet.completenessScore}%</strong><span>${packet.audience}</span></div><div class="stat"><label>Status</label><strong style="font-size: 30px;"><span class="tag ${readinessClass(packet.status)}">${packet.status}</span></strong><span>${packet.blocker}</span></div></div><div class="footer-note">${packet.dueInDays} days to deadline · ${packet.decisionNote}</div></div>`
+          (packet) => `<div class="card section"><div class="eyebrow">${packet.packetId}</div><h3>${packet.payer}</h3><div class="stat-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0;"><div class="stat"><label>Completeness</label><strong style="font-size: 30px;">${packet.completenessScore}%</strong><span>${packet.audience}</span></div><div class="stat"><label>Status</label><strong style="font-size: 30px;"><span class="tag ${readinessClass(packet.status)}">${packet.status}</span></strong><span>${packet.blocker}</span></div></div><div class="footer-note">${packet.dueInDays} ${packet.dueInDays === 1 ? "day" : "days"} to deadline · ${packet.decisionNote}</div></div>`
         )
         .join("")}
-    </div>`
+    </div>`,
+    "approval-posture.html",
+    "Demo approval packets: completeness score, payer audience, status and days to deadline for each case."
   );
 }
 
@@ -351,11 +358,13 @@ export function renderVerification() {
     `${topbar("/verification")}
     <div class="card section">
       <div class="eyebrow">Verification</div>
-      <h1 style="margin: 6px 0 10px; font: 700 46px/1 Georgia, serif;">What this repo proves about healthcare approval and evidence systems.</h1>
+      <h1 style="margin: 6px 0 10px; font: 700 46px/1 Georgia, serif;">What this demo shows about healthcare approval and evidence systems.</h1>
       <div class="list">
         ${verification().map((item) => `<div class="item"><strong>${item}</strong></div>`).join("")}
       </div>
-    </div>`
+    </div>`,
+    "verification.html",
+    "What this demo shows about evidence routing, payer rules and denial risk in prior authorization."
   );
 }
 
@@ -366,8 +375,10 @@ export function renderDocs() {
     <div class="card section">
       <div class="eyebrow">Docs</div>
       <h1 style="margin: 6px 0 10px; font: 700 46px/1 Georgia, serif;">A control plane for evidence routing, payer rules, and approval-safe escalation.</h1>
-      <p>This repo models the operating layer between clinical intake and approval execution: case visibility, evidence routing, payer-rule mapping, completeness blockers, and denial-safe handoffs.</p>
+      <p>This demo models the operating layer between clinical intake and approval execution: case visibility, evidence routing, payer-rule mapping, completeness blockers, and denial-safe handoffs.</p>
       <div class="footer-note">Routes: <code>/</code> · <code>/evidence-lane</code> · <code>/payer-rules</code> · <code>/approval-posture</code> · <code>/verification</code> · <code>/docs</code></div>
-    </div>`
+    </div>`,
+    "docs.html",
+    "Routes and operating model of the prior-authorization demo: case visibility, evidence routing, payer-rule mapping and handoffs."
   );
 }
