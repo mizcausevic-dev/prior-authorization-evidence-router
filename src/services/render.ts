@@ -383,7 +383,7 @@ export function renderDocs() {
       <div class="eyebrow">Docs</div>
       <h1 style="margin: 6px 0 10px; font: 700 46px/1 Georgia, serif;">A control plane for evidence routing, payer rules, and approval-safe escalation.</h1>
       <p>This demo models the operating layer between clinical intake and approval execution: case visibility, evidence routing, payer-rule mapping, completeness blockers, and denial-safe handoffs.</p>
-      <div class="footer-note">Routes: <code>/</code> · <code>/evidence-lane</code> · <code>/payer-rules</code> · <code>/approval-posture</code> · <code>/verification</code> · <code>/docs</code></div>
+      <div class="footer-note">Routes: <code>/</code> · <code>/evidence-lane.html</code> · <code>/payer-rules.html</code> · <code>/approval-posture.html</code> · <code>/verification.html</code> · <code>/docs.html</code></div>
     </div>`,
     "docs.html",
     "Routes and operating model of the prior-authorization demo: case visibility, evidence routing, payer-rule mapping and handoffs."
